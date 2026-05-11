@@ -1,0 +1,75 @@
+差出人: 紹介担当 <intake@emimen.example.com>
+件名: 【入居問合せ】山田 花子様のご紹介（要介護3／西淀川希望）
+日時: 2026-05-08 14:32
+
+株式会社AA 軽い住まい ご担当者様
+
+いつもお世話になっております。
+枝美面（えみめん）相談員の佐藤と申します。
+下記の方をご紹介させていただきます。
+
+────────────────────
+■ 氏名：山田 花子（やまだ はなこ）
+■ フリガナ：ヤマダ ハナコ
+■ 生年月日：1938-04-12（87歳）
+■ 性別：女性
+■ 現住所：大阪府大阪市西淀川区姫里2-3-4
+■ 世帯状況：独居（夫が3年前に他界）
+
+■ キーパーソン：山田 太郎（長男）
+   電話：090-1234-5678
+   メール：taro.yamada@example.com
+
+■ 第二連絡先：山田 美咲（長女）
+   電話：080-9876-5432
+
+■ 介護度：要介護3（認定有効期限：2026-12-31）
+■ 認知症自立度：IIa
+■ 障害高齢者自立度：A2
+
+■ ADL
+   食事：自立
+   排泄：一部介助
+   移動：歩行器
+   入浴：一部介助
+   着替え：一部介助
+   整容：自立
+   服薬：一部介助
+
+■ 既往歴：高血圧、軽度認知症、変形性膝関節症
+■ かかりつけ医：西淀川中央クリニック 田中医師
+■ 服用薬：アムロジピン、ドネペジル
+■ アレルギー：そば
+■ 医療処置：なし
+
+■ 希望入居施設：西淀川
+■ 希望入居日：2026-06-01
+■ ステータス：面談予定
+
+【備考】長男が東京在住のため、面談は土日希望です。
+
+ご検討のほどよろしくお願いいたします。
+
+────────────────────
+枝美面 株式会社
+相談員 佐藤 健一
+────────────────────
+
+# 期待する Claude 抽出（概略）
+# - applicant.name_sei=山田 (high), name_mei=花子 (high)
+# - name_kana_sei=ヤマダ (high), name_kana_mei=ハナコ (high)
+# - birthdate=1938-04-12 (high), age=87 (high), gender=女性 (high)
+# - address=大阪府大阪市西淀川区姫里2-3-4 (high), household=独居 (high)
+# - key_person.name=山田 太郎 (high), relation=長男 (high), phone=090-1234-5678 (high), email=taro.yamada@example.com (high)
+# - second_contact.name=山田 美咲 (high), phone=080-9876-5432 (high)
+# - care.care_level=要介護3 (high), certification_expiry=2026-12-31 (high), dementia_level=IIa (high), disability_level=A2 (high)
+# - adl: meal=自立, toilet=一部介助, mobility=歩行器, bath=一部介助, dressing=一部介助, grooming=自立, medication=一部介助 (全 high)
+# - medical: history=高血圧、軽度認知症、変形性膝関節症 (high), doctor=西淀川中央クリニック 田中医師 (high), medications=アムロジピン、ドネペジル (high), allergies=そば (high)
+# - intake.status_estimate=面談予定 (high), desired_facility=西淀川 (high), desired_move_in_date=2026-06-01 (high), source=枝美面 (high), source_staff=佐藤 健一 (high)
+#
+# 期待する書き込み:
+# - master: 1 行追加（利用者ID 採番、姓=山田、名=花子、生年月日=1938-04-12 ほか全項目）
+# - status: 1 行追加（現ステータス=面談予定、問合せ日=受信日、面談日=受信日、希望施設=西淀川）
+# - adl: 1 行追加（要介護度=要介護3 ほか）
+# - history: 1 行追加（変更前=空、変更後=面談予定、トリガー=メール）
+# - 信頼度フラグ=FALSE

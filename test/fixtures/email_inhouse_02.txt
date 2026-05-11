@@ -1,0 +1,31 @@
+差出人: 営業 中村 <nakamura@kareni-sumai.example.com>
+件名: Re: 相談きました（田中ハルさん 契約済み）
+日時: 2026-05-11 16:20
+
+先日相談きた田中ハルさん（独居・90歳・要介護3、長男電話 090-1111-2222）、
+本日重要事項説明と契約完了しました。
+入居予定日は 2026-05-25。希望通り東淀川入居です。
+よろしくお願いします。
+
+中村
+
+# このメールは email_inhouse_01 の続報。
+# 期待する Claude 抽出（概略）
+# - applicant.name_sei=田中 (high), name_mei=ハル (high)
+# - name_kana_sei=タナカ (medium), name_kana_mei=ハル (medium)
+# - birthdate=null (本メール単体では明記なし), age=90 (high)
+# - gender=女性 (medium), household=独居 (high)
+# - key_person.relation=長男 (high), phone=090-1111-2222 (high)
+# - care.care_level=要介護3 (high)
+# - intake.status_estimate=契約済 (high), desired_facility=東淀川 (high), desired_move_in_date=2026-05-25 (high), source=自社 (high), source_staff=中村 (high)
+#
+# 期待する書き込み:
+# - 重複チェックで email_inhouse_01 と同じ利用者として認識される（キーパーソン電話 090-1111-2222 がフォールバックキーで一致）
+# - master: 既存行を維持（新規追加なし）
+# - status: 既存行を更新
+#   - 現ステータス: 面談予定 → 契約済
+#   - 契約日: 2026-05-11
+#   - 入居予定日: 2026-05-25
+#   - 最終更新日: 更新
+# - adl: 既存行を維持（要介護3 のまま）
+# - history: 1 行追加（変更前=面談予定、変更後=契約済、トリガー=メール）

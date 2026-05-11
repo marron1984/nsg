@@ -1,0 +1,25 @@
+差出人: 営業 中村 <nakamura@kareni-sumai.example.com>
+件名: 相談きました
+日時: 2026-05-10 19:48
+
+今日ケアマネさん経由で90歳のおばあちゃんの相談きました、独居で要介護3っぽい、長男が東京住み、面談来週入れたい。お名前は田中ハルさん。長男電話は09011112222。
+うちは東淀川推し。
+
+中村
+
+# 期待する Claude 抽出（概略）
+# - applicant.name_sei=田中 (high), name_mei=ハル (high)
+# - name_kana_sei=タナカ (medium), name_kana_mei=ハル (medium)
+# - birthdate=1936-05-10 前後 (medium / 90歳から逆算), age=90 (high)
+# - gender=女性 (medium / 「おばあちゃん」から)
+# - address=null, household=独居 (high)
+# - key_person.name=null (長男としか書かれていない), relation=長男 (high), phone=090-1111-2222 (high), email=null
+# - care.care_level=要介護3 (medium / 「っぽい」とあるため)
+# - adl, medical: 全て null
+# - intake.status_estimate=面談予定 (medium), desired_facility=東淀川 (medium / 「推し」から推定), source=自社 (high), source_staff=中村 (high)
+#
+# 期待する書き込み:
+# - master: 1 行追加（生年月日は推定値、姓=田中、名=ハル）
+# - status: 1 行追加（現ステータス=面談予定、信頼度フラグ=FALSE、ただし C 列が黄色背景）
+# - adl: 1 行追加（要介護度=要介護3）
+# - history: 1 行追加

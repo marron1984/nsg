@@ -1,0 +1,29 @@
+差出人: 不明 <noreply@somewhere.example.com>
+件名: 入居の件
+日時: 2026-05-11 08:00
+
+先日のあの件、進めたいので連絡ください。
+高齢のおじいさんで、結構介護必要そうです。
+詳細はわからない。
+
+# 期待する Claude 抽出（概略）
+# - applicant.name_sei=null (記載なし), name_mei=null
+# - name_kana_sei=null, name_kana_mei=null
+# - birthdate=null, age=null (「高齢」とのみ)
+# - gender=男性 (low / 「おじいさん」から推測)
+# - address=null, household=不明
+# - key_person: 全て null (連絡先記載なし)
+# - second_contact: 全て null
+# - care.care_level=null (「結構介護必要そう」だけでは断定不可)
+# - adl, medical: 全て null
+# - intake.status_estimate=問合せ (low), desired_facility=未定 (high), source=その他 (high), source_staff=null
+#
+# 期待する書き込み:
+# - 重複チェックのキーが作れない → 新規利用者として採番
+# - master: 1 行追加（ほぼ空欄）
+# - status: 1 行追加（現ステータス=問合せ、信頼度フラグ=TRUE、C 列が ⚠ プレフィックス＆オレンジ背景）
+# - adl: 1 行追加（要介護度などほぼ空欄）
+# - history: 1 行追加
+# - errors シートには載らない（処理自体は成功）
+#
+# 注意: 本ケースは「現状の問題報告」例。実運用ではこのメールは人手レビューに回す想定。
